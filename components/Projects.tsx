@@ -76,12 +76,12 @@ export default function Projects() {
       link: 'https://pomodoro-timer-edg.pages.dev/',
       date: '2026年10月',
     },
-    // {
-    //   title: 'xxx',
-    //   description: 'xxxのアプリです。',
-    //   link: 'https://xxx.pages.dev/',
-    //   date: '2026年11月',
-    // },
+    {
+      title: 'そらもよう',
+      description: '天気予報のアプリです。',
+      link: 'weather-app-brc.pages.dev.',
+      date: '2026年11月',
+    },
     // {
     //   title: 'xxx',
     //   description: 'xxxのアプリです。',
