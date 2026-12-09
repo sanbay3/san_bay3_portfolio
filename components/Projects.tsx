@@ -79,7 +79,7 @@ export default function Projects() {
     {
       title: 'そらもよう',
       description: '天気予報のアプリです。',
-      link: 'weather-app-brc.pages.dev.',
+      link: 'https://weather-app-brc.pages.dev.',
       date: '2026年11月',
     },
     // {
