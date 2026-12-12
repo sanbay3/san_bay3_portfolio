@@ -77,9 +77,9 @@ export default function Projects() {
       date: '2026年10月',
     },
     {
-      title: 'そらもよう',
-      description: '天気予報のアプリです。',
-      link: 'https://weather-app-brc.pages.dev.',
+      title: 'そらもよう（天気予報アプリ）',
+      description: '地名を入力すると、その場所の天気予報を表示するアプリです。',
+      link: 'https://weather-app-brc.pages.dev/',
       date: '2026年11月',
     },
     // {
