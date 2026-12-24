@@ -82,12 +82,12 @@ export default function Projects() {
       link: 'https://weather-app-brc.pages.dev/',
       date: '2026年11月',
     },
-    // {
-    //   title: 'xxx',
-    //   description: 'xxxのアプリです。',
-    //   link: 'https://xxx.pages.dev/',
-    //   date: '2026年12月',
-    // },
+    {
+      title: 'ブログ（Notes）',
+      description: 'アプリ作りで調べたことや、ハマったエラーの直し方を書きためるブログです。',
+      link: 'https://markdown-blog-798.pages.dev/',
+      date: '2026年12月',
+    },
     ]
 
   return (
