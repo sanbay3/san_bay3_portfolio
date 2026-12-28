@@ -217,7 +217,7 @@ export default function Projects() {
             </div>
             <div className="flex items-center gap-1.5 mt-2.5 text-[12.5px] text-muted">
               <span>{project.date}</span>
-              <span className="px-[7px] leading-[1.6] text-[11.5px] text-ink bg-card border border-soft rounded-full">
+              <span className="px-2 leading-[1.7] text-[11.5px] text-sub bg-[#ebebe7] rounded-full">
                 {project.category}
               </span>
             </div>

@@ -3,10 +3,10 @@ import Section from './Section'
 /**
  * Skills コンポーネント
  *
- * スキル・技術スタックのセクション
+ * 学習中の技術のセクション（見出しは Learning）
  */
 export default function Skills() {
-  // スキルリスト（ここに追加・編集）
+  // 学習中の技術リスト（ここに追加・編集）
   const skills = [
     'HTML',
     'CSS',
@@ -22,7 +22,7 @@ export default function Skills() {
   ]
 
   return (
-    <Section id="skills" title="Skills" note="勉強中の技術などです。（できるとは言ってない）">
+    <Section id="learning" title="Learning" note="勉強中の技術などです。（できるとは言ってない）">
       <div className="flex flex-wrap gap-2.5">
         {skills.map((skill) => (
           <span
