@@ -8,42 +8,33 @@
   }
 
   body {
-    @apply antialiased;
-    @apply font-sans; /* システムフォント */
+    @apply antialiased font-sans font-medium leading-[1.9] bg-bg text-ink;
+    font-size: 16.5px;
   }
 
-  h1, h2, h3 {
-    @apply font-bold;
-    letter-spacing: -0.02em;
-  }
-
-  /* スムーズスクロールのオフセット調整（固定ナビゲーションバー対応） */
+  /* スムーズスクロールのオフセット調整（固定ヘッダー対応） */
   section[id] {
-    scroll-margin-top: 5rem; /* ナビゲーションバーの高さ分のオフセット */
-  }
-
-  @media (min-width: 768px) {
-    section[id] {
-      scroll-margin-top: 6rem; /* デスクトップでは少し大きめに */
-    }
+    scroll-margin-top: 4.5rem;
   }
 }
 
-/* カスタムユーティリティクラス */
 @layer utilities {
-  /* セクション間の余白 */
-  .section-padding {
-    @apply py-20 px-4 md:py-32 md:px-8;
-  }
-
-  /* コンテナの最大幅と中央揃え */
+  /* ページ全体の幅 */
   .container-custom {
-    @apply max-w-5xl mx-auto;
+    @apply max-w-[860px] mx-auto px-6;
   }
 
-  /* セクションタイトル */
-  .section-title {
-    @apply text-4xl md:text-5xl font-bold mb-12 text-center;
-    @apply tracking-tight;
+  /* 文字の下半分に引くマーカー（見出し用） */
+  .marker {
+    background: linear-gradient(transparent 58%, theme('colors.mark') 58%);
+  }
+
+  /* セクション見出しの下に引く、少し傾いたマーカー */
+  .marker-tilt {
+    @apply relative inline-block z-0;
+  }
+  .marker-tilt::after {
+    content: '';
+    @apply absolute -left-1 -right-1 bottom-1 h-2.5 bg-mark rounded -z-10 -rotate-1;
   }
 }

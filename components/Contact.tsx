@@ -5,6 +5,7 @@
  */
 
 import { ReactNode } from 'react'
+import Section from './Section'
 import {
   FaXTwitter,
   FaGithub,
@@ -69,35 +70,22 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="section-padding bg-bg-secondary">
-      <div className="container-custom text-center">
-        <h2 className="section-title">SNS / Accounts</h2>
-        
-        <p className="text-text-muted mb-12 text-lg max-w-2xl mx-auto text-center">
-          普段使っているSNSなどです。
-        </p>
-        
-        {/* SNSリンクのリスト */}
-        <div className="flex flex-wrap justify-center gap-4">
-          {socialLinks.map((link, index) => (
-            <a
-              key={index}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-3 px-6 py-4 bg-bg-primary border-2 border-accent text-text-primary font-medium rounded-sm hover:border-text-primary hover:shadow-medium hover:-translate-y-1 transition-all duration-300"
-              aria-label={link.name}
-            >
-              <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
-                {link.icon}
-              </span>
-              <span className="group-hover:text-text-secondary transition-colors">
-                {link.name}
-              </span>
-            </a>
-          ))}
-        </div>
+    <Section id="contact" title="SNS / Accounts" note="普段使っているSNSなどです。">
+      <div className="flex flex-wrap gap-3">
+        {socialLinks.map((link) => (
+          <a
+            key={link.name}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 px-[18px] py-2.5 bg-card border border-soft rounded-lg hover:border-[#999] transition-colors"
+            aria-label={link.name}
+          >
+            <span className="text-2xl">{link.icon}</span>
+            {link.name}
+          </a>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }

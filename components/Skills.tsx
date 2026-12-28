@@ -1,6 +1,8 @@
+import Section from './Section'
+
 /**
  * Skills コンポーネント
- * 
+ *
  * スキル・技術スタックのセクション
  */
 export default function Skills() {
@@ -20,26 +22,17 @@ export default function Skills() {
   ]
 
   return (
-    <section id="skills" className="section-padding bg-bg-secondary">
-      <div className="container-custom">
-        <h2 className="section-title">Skills</h2>
-        
-        <p className="text-text-muted mb-12 text-lg max-w-2xl mx-auto text-center">
-          勉強中の技術などです。（できるとは言ってない）
-        </p>
-        
-        {/* スキルをグリッド表示 */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {skills.map((skill, index) => (
-            <div
-              key={index}
-              className="p-6 border border-accent bg-bg-primary text-center font-medium rounded-sm"
-            >
-              {skill}
-            </div>
-          ))}
-        </div>
+    <Section id="skills" title="Skills" note="勉強中の技術などです。（できるとは言ってない）">
+      <div className="flex flex-wrap gap-2.5">
+        {skills.map((skill) => (
+          <span
+            key={skill}
+            className="px-3.5 py-1 bg-card border-2 border-dashed border-dash rounded-full text-[15px] font-bold"
+          >
+            {skill}
+          </span>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }

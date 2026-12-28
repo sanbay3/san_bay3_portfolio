@@ -8,27 +8,28 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // 白・黒基調のグレースケール
+      // 白黒基調の色（ここを変えるとサイト全体の色が変わる）
       colors: {
-        // 背景色
-        'bg-primary': '#ffffff',
-        'bg-secondary': '#f5f5f5',
-        'bg-tertiary': '#f0f0f0',
-        // テキスト色
-        'text-primary': '#0a0a0a',
-        'text-secondary': '#1a1a1a',
-        'text-muted': '#6b7280',
-        // アクセント（ボーダー用）
-        'accent': '#e5e7eb',
-        'accent-hover': '#d1d5db',
+        bg: '#f6f6f4', // ページの背景
+        card: '#ffffff', // カード・ボタンの背景
+        ink: '#161616', // 文字・太い枠線
+        sub: '#5a5a5a', // 説明文
+        muted: '#8a8a8a', // 日付など控えめな文字
+        mark: '#dcdcdc', // 見出しのマーカー
+        line: '#d6d6d6', // 区切り線
+        soft: '#d4d4d0', // 細い枠線（ボタン・ラベル）
+        dash: '#bdbdbd', // スキルの点線
       },
       fontFamily: {
-        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        // app/layout.tsx で読み込む Zen Kaku Gothic New
+        sans: ['var(--font-zen-kaku)', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'sans-serif'],
       },
       boxShadow: {
-        'soft': '0 2px 8px rgba(0, 0, 0, 0.04)',
-        'medium': '0 4px 16px rgba(0, 0, 0, 0.08)',
-        'large': '0 8px 32px rgba(0, 0, 0, 0.12)',
+        // カードの「ずらした影」
+        hard: '4px 4px 0 #161616',
+        'hard-lg': '6px 6px 0 #161616',
+        // スマホメニューのやわらかい影
+        menu: '0 10px 30px rgba(0, 0, 0, 0.08)',
       },
     },
   },

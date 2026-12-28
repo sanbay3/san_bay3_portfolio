@@ -7,14 +7,13 @@ import Projects from '@/components/Projects'
 import Experience from '@/components/Experience'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
-import ScrollToTop from '@/components/ScrollToTop'
 
 /**
  * トップページ（各セクションを上から順に配置）
  */
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen pb-6">
       <Navigation />
       <Hero />
       <About />
@@ -24,7 +23,6 @@ export default function Home() {
       <Experience />
       <Contact />
       <Footer />
-      <ScrollToTop />
     </main>
   )
 }

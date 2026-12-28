@@ -1,15 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * Navigation コンポーネント
- * 
- * 固定ナビゲーションバー
- * モバイルはハンバーガーメニュー、デスクトップは横並びメニュー
+ *
+ * 上部に固定するヘッダー
+ * PCはメニューを横並び、スマホはハンバーガーメニュー
  */
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
 
   const navLinks = [
     { name: 'About', href: '#about' },
@@ -20,90 +22,84 @@ export default function Navigation() {
     { name: 'SNS / Accounts', href: '#contact' },
   ]
 
-  const closeMenu = () => {
-    setIsOpen(false)
-  }
+  useEffect(() => {
+    // 少しスクロールしたらヘッダーの下に線を出す
+    const onScroll = () => setIsScrolled(window.scrollY > 10)
+    // メニューの外を押したら閉じる
+    const onClick = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setIsOpen(false)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      document.removeEventListener('click', onClick)
+    }
+  }, [])
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-bg-primary/95 backdrop-blur-sm border-b border-accent">
-      <div className="container-custom px-4 md:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* ロゴ/名前 */}
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault()
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-              closeMenu()
-            }}
-            className="text-xl md:text-2xl font-bold hover:text-text-secondary transition-colors"
-          >
-            さんべいのホームページ
-          </a>
+    <div
+      className={`sticky top-0 z-50 bg-bg border-b-2 transition-colors ${
+        isScrolled ? 'border-line' : 'border-transparent'
+      }`}
+    >
+      <nav ref={navRef} className="container-custom relative flex items-center justify-between h-16">
+        <a href="#" className="text-[15px] font-bold" onClick={() => setIsOpen(false)}>
+          さんべい
+        </a>
 
-          {/* デスクトップメニュー */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={closeMenu}
-                className="text-text-secondary hover:text-text-primary font-medium transition-colors relative group"
-              >
-                {link.name}
-                {/* ホバー時の下線アニメーション */}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-text-primary group-hover:w-full transition-all duration-300"></span>
-              </a>
-            ))}
-          </div>
-
-          {/* ハンバーガーメニューボタン（モバイルのみ） */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-text-primary hover:text-text-secondary transition-colors"
-            aria-label={isOpen ? 'メニューを閉じる' : 'メニューを開く'}
-          >
-            {/* ハンバーガーアイコン */}
-            <div className="w-6 h-6 flex flex-col justify-center gap-1.5">
-              <span
-                className={`block h-0.5 w-full bg-text-primary transition-all duration-300 ${
-                  isOpen ? 'rotate-45 translate-y-2' : ''
-                }`}
-              ></span>
-              <span
-                className={`block h-0.5 w-full bg-text-primary transition-all duration-300 ${
-                  isOpen ? 'opacity-0' : ''
-                }`}
-              ></span>
-              <span
-                className={`block h-0.5 w-full bg-text-primary transition-all duration-300 ${
-                  isOpen ? '-rotate-45 -translate-y-2' : ''
-                }`}
-              ></span>
-            </div>
-          </button>
+        {/* PC：横並びのメニュー */}
+        <div className="hidden md:flex gap-[18px] text-[15px] font-bold text-sub">
+          {navLinks.map((link) => (
+            <a key={link.name} href={link.href} className="hover:text-ink transition-colors">
+              {link.name}
+            </a>
+          ))}
         </div>
 
-        {/* モバイルメニュー */}
+        {/* スマホ：ハンバーガーボタン（開くと × になる） */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden relative w-10 h-10 rounded-lg hover:bg-black/5"
+          aria-label={isOpen ? 'メニューを閉じる' : 'メニューを開く'}
+          aria-expanded={isOpen}
+        >
+          <span
+            className={`absolute left-2.5 top-1/2 w-5 h-[1.8px] bg-ink rounded transition-transform duration-200 ${
+              isOpen ? 'rotate-45' : '-translate-y-1.5'
+            }`}
+          />
+          <span
+            className={`absolute left-2.5 top-1/2 w-5 h-[1.8px] bg-ink rounded transition-opacity duration-200 ${
+              isOpen ? 'opacity-0' : ''
+            }`}
+          />
+          <span
+            className={`absolute left-2.5 top-1/2 w-5 h-[1.8px] bg-ink rounded transition-transform duration-200 ${
+              isOpen ? '-rotate-45' : 'translate-y-1.5'
+            }`}
+          />
+        </button>
+
+        {/* スマホ：開いたときのメニュー */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ${
-            isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          className={`md:hidden absolute top-[58px] left-4 right-4 flex flex-col p-1.5 bg-card border border-[#e6e6e6] rounded-[10px] shadow-menu transition-all duration-200 ${
+            isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1.5 pointer-events-none'
           }`}
         >
-          <div className="py-4 space-y-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={closeMenu}
-                className="block py-3 px-4 text-text-secondary hover:text-text-primary hover:bg-bg-secondary rounded-sm transition-colors font-medium"
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="px-3.5 py-2 rounded-md hover:bg-[#f2f2f0] transition-colors"
+            >
+              {link.name}
+            </a>
+          ))}
         </div>
-      </div>
-    </nav>
+      </nav>
+    </div>
   )
 }

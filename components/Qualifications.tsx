@@ -1,3 +1,5 @@
+import Section from './Section'
+
 /**
  * Qualifications コンポーネント
  * 
@@ -42,34 +44,18 @@ export default function Qualifications() {
     ]
 
   return (
-    <section id="qualifications" className="section-padding bg-bg-primary">
-      <div className="container-custom">
-        <h2 className="section-title">Qualifications</h2>
-        
-        <p className="text-text-muted mb-12 text-lg max-w-2xl mx-auto text-center">
-          取得済みの資格などです。（がんばるぞ…！）
-        </p>
-        
-        {/* 資格をグリッド表示 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
-          {qualifications.map((qual, index) => (
-            <div
-              key={index}
-              className="p-6 border border-accent bg-bg-secondary rounded-sm"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-medium text-text-primary">{qual.name}</span>
-                {qual.level && (
-                  <span className="text-text-muted text-sm">{qual.level}</span>
-                )}
-              </div>
-              {qual.date && (
-                <p className="text-text-muted text-xs mt-2">{qual.date}</p>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section id="qualifications" title="Qualifications" note="取得済みの資格などです。（がんばるぞ…！）">
+      <ul>
+        {qualifications.map((qual) => (
+          <li key={qual.name} className="flex gap-3.5 py-2.5 border-b-2 border-dotted border-line">
+            <span className="min-w-[96px] pt-0.5 text-sm text-muted">{qual.date}</span>
+            <span>
+              <b>{qual.name}</b>
+              {qual.level && <span className="ml-2.5 text-sub">{qual.level}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
   )
 }

@@ -1,3 +1,5 @@
+import Section from './Section'
+
 /**
  * Experience コンポーネント
  * 
@@ -23,33 +25,19 @@ export default function Experience() {
     ]
 
   return (
-    <section id="experience" className="section-padding bg-bg-primary">
-      <div className="container-custom">
-        <h2 className="section-title">Experience</h2>
-        
-        <p className="text-text-muted mb-12 text-lg max-w-2xl mx-auto text-center">
-          ざっくりとした経験です。（随時追加）
-        </p>
-        
-        {/* 経歴のタイムライン表示 */}
-        <div className="max-w-3xl mx-auto space-y-8">
-          {experiences.map((exp, index) => (
-            <div 
-              key={index} 
-              className="relative pl-8 border-l-2 border-accent hover:border-accent-hover transition-colors group"
-            >
-              {/* タイムラインドット */}
-              <div className="absolute left-0 top-0 w-4 h-4 bg-text-primary rounded-full -translate-x-[9px] group-hover:scale-125 transition-transform"></div>
-              
-              <p className="text-text-muted text-sm font-medium mb-2">{exp.period}</p>
-              <h3 className="text-xl font-bold mb-3 group-hover:text-text-secondary transition-colors">
-                {exp.title}
-              </h3>
-              <p className="text-text-secondary leading-relaxed">{exp.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section id="experience" title="Experience" note="ざっくりとした経験です。（随時追加）">
+      <ul>
+        {experiences.map((exp) => (
+          <li key={exp.title} className="flex gap-3.5 py-2.5 border-b-2 border-dotted border-line">
+            <span className="min-w-[96px] pt-0.5 text-sm text-muted">{exp.period}</span>
+            <span>
+              <b>{exp.title}</b>
+              <br />
+              {exp.description}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
   )
 }

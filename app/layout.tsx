@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Zen_Kaku_Gothic_New } from 'next/font/google'
 import './globals.css'
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site'
 
@@ -58,6 +59,15 @@ export const metadata: Metadata = {
   },
 }
 
+// フォント（Zen Kaku Gothic New）をビルド時に取り込む
+const zenKaku = Zen_Kaku_Gothic_New({
+  weight: ['500', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false, // 日本語フォントはファイルが多いので先読みしない
+  variable: '--font-zen-kaku',
+})
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -85,8 +95,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ja">
-      <body className="bg-bg-primary text-text-primary">
+    <html lang="ja" className={zenKaku.variable}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
