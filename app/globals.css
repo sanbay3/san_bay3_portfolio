@@ -10,6 +10,15 @@
   body {
     @apply antialiased font-sans font-medium leading-[1.9] bg-bg text-ink;
     font-size: 16.5px;
+    /* 日本語を文節の切れ目で改行する（Chrome・Edge・Androidで有効。未対応のブラウザでは通常の改行） */
+    word-break: auto-phrase;
+    /* 1つの文節が長すぎて収まらないときは、途中でも改行してはみ出さないようにする */
+    overflow-wrap: anywhere;
+  }
+
+  /* 文章の最後の行に1〜2文字だけ残らないよう、改行位置を整える */
+  p {
+    text-wrap: pretty;
   }
 
   /* スムーズスクロールのオフセット調整（固定ヘッダー対応） */
