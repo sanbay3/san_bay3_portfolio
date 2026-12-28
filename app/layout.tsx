@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Zen_Kaku_Gothic_New } from 'next/font/google'
 import './globals.css'
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site'
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site'
 
 // メタデータ（SEO用の情報）
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  // OGP設定（共有画像は public/og-image.png 配置後に追加）
+  // OGP設定（SNSで共有したときのカード）
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -48,12 +48,14 @@ export const metadata: Metadata = {
     siteName: SITE_TITLE,
     locale: 'ja_JP',
     type: 'website',
+    images: [OG_IMAGE],
   },
   // Twitterカード設定
   twitter: {
     card: 'summary_large_image',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
     // Twitterのユーザー名を追加する場合（例：@san_bay3）
     // creator: '@san_bay3',
   },
