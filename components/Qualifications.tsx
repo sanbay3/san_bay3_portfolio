@@ -1,3 +1,4 @@
+import { FiArrowUpRight } from 'react-icons/fi'
 import Section from './Section'
 
 /**
@@ -10,6 +11,7 @@ interface Qualification {
   name: string
   level?: string // レベルやスコア
   date?: string // 取得年月
+  link?: string // 詳細ページ（あれば名前がリンクになる）
 }
 
 export default function Qualifications() {
@@ -24,6 +26,7 @@ export default function Qualifications() {
       name: 'AtCoder',
       level: '茶色',
       date: '2023年7月', // 取得年月を記入
+      link: 'https://atcoder.jp/users/bee11',
     },
     {
       name: '情報処理安全確保支援士試験',
@@ -50,7 +53,19 @@ export default function Qualifications() {
           <li key={qual.name} className="flex gap-3.5 py-2.5 border-b-2 border-dotted border-line">
             <span className="min-w-[96px] pt-0.5 text-sm text-muted">{qual.date}</span>
             <span>
-              <b>{qual.name}</b>
+              {qual.link ? (
+                <a
+                  href={qual.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold underline underline-offset-4 decoration-line hover:decoration-ink"
+                >
+                  {qual.name}
+                  <FiArrowUpRight className="inline ml-0.5 -mt-0.5 text-[15px]" aria-hidden="true" />
+                </a>
+              ) : (
+                <b>{qual.name}</b>
+              )}
               {qual.level && <span className="ml-2.5 text-sub">{qual.level}</span>}
             </span>
           </li>
