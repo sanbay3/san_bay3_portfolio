@@ -11,7 +11,6 @@ export default function Skills() {
     'HTML',
     'CSS',
     'JavaScript',
-    'TypeScript',
     'C++',
     'Networking',
     'DataBase',
