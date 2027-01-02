@@ -17,6 +17,16 @@ export default function Experience() {
   // 経歴リスト（ここに追加・編集）
   const experiences: ExperienceItem[] = [
     {
+      period: '2023 - 現在',
+      title: 'Qiita 毎月投稿',
+      description: '学んだことを毎月記事にしています',
+    },
+    {
+      period: '2021 - 現在',
+      title: 'AtCoder 開始',
+      description: 'ABC（コンテスト）に参加しています',
+    },
+    {
       period: '2020 - 現在',
       title: '学習開始',
       description: '焦りを感じ、色々と手探りで学習を始めました',
